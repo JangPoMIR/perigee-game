@@ -1,0 +1,54 @@
+:root {
+  --paper: #1c3fa3;
+  --ink: #d6e4ff;
+  --dim: rgba(214, 228, 255, 0.6);
+  --line: rgba(214, 228, 255, 0.35);
+  --yellow: #ffd23f;
+  font-family: "IBM Plex Sans KR", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto;
+  background: var(--paper); color: var(--ink);
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+header { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding: 1rem clamp(1rem, 4vw, 2.5rem); border-bottom: 1px solid var(--line); }
+h1 { margin: 0; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.02em; }
+
+#levels { display: flex; gap: 0.4rem; margin-left: auto; }
+#levels button {
+  position: relative; width: 2.4rem; height: 2.4rem; border: 1px solid var(--line); border-radius: 50%; background: transparent;
+}
+#levels button:disabled { opacity: 0.35; cursor: not-allowed; }
+#levels button[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+#levels button[data-stars]:not([data-stars=""])::after {
+  content: attr(data-stars); position: absolute; top: 100%; left: 50%; translate: -50% 0;
+  font-size: 0.55rem; letter-spacing: 0.05em; color: var(--yellow); white-space: nowrap;
+}
+
+main { display: grid; align-content: center; justify-items: center; gap: 0.8rem; padding: 1.2rem clamp(0.5rem, 3vw, 2rem); }
+.titleblock { width: min(100%, 1000px); }
+.titleblock p { margin: 0; }
+#level-name { font-size: 1.5rem; font-weight: 600; }
+#level-note { color: var(--dim); margin-top: 0.2rem; }
+
+canvas {
+  width: min(100%, 1000px); aspect-ratio: 1000 / 600; display: block; touch-action: none;
+  border: 1px solid var(--line); cursor: crosshair;
+}
+
+#banner { min-height: 1.6em; margin: 0; width: min(100%, 1000px); font-weight: 600; }
+#banner[data-tone="good"] { color: var(--yellow); }
+#banner[data-tone="bad"] { color: var(--ink); }
+
+footer { display: flex; gap: 0.6rem; justify-content: center; padding: 1rem; border-top: 1px solid var(--line); }
+footer button { padding: 0.55rem 1.3rem; border: 1px solid var(--ink); border-radius: 999px; background: transparent; }
+footer button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+footer button:disabled { opacity: 0.5; }
+#next { border-color: var(--yellow); color: var(--yellow); }
+#next:hover { background: var(--yellow) !important; color: var(--paper) !important; }
+
+@media (max-width: 640px) { #levels { margin-left: 0; width: 100%; } .titleblock { padding-bottom: 0.2rem; } }

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perigee · 중력 보조 비행</title>
+  <meta name="description" content="탐사선을 당겼다 놓아 행성의 중력으로 목표까지 휘어 보내는 궤도 퍼즐.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header>
+    <h1>Perigee</h1>
+    <nav id="levels" aria-label="단계"></nav>
+  </header>
+
+  <main>
+    <div class="titleblock">
+      <p id="level-name"></p>
+      <p id="level-note"></p>
+    </div>
+    <canvas id="stage" aria-label="궤도 비행 화면. 탐사선을 마우스로 당겼다 놓아 발사합니다."></canvas>
+    <p id="banner" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer>
+    <button id="retry">다시 (R)</button>
+    <button id="hint">힌트</button>
+    <button id="next" hidden>다음 단계 (N)</button>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
